@@ -1,58 +1,374 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Fermentacja</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L’Atelier du Cacao — Taste it today. Grow something tomorrow.</title>
+  <meta name="description" content="L’Atelier du Cacao: 70% single-origin Swiss dark chocolate in FSC-certified recycled kraft packaging with a flavor-matched, plantable seed sachet inside.">
+  <meta name="theme-color" content="#F5F0E6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2344593A'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23F5F0E6'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>Fermentacja</h1>
-    <p>Proces biologiczny zmieniający świat</p>
-</header>
+  <!-- Ambient overlays -->
+  <div id="cursorGlow" aria-hidden="true"></div>
+  <div id="scrollProgress" aria-hidden="true"></div>
 
-<nav>
-    <a href="#about">Co to jest?</a>
-    <a href="#types">Rodzaje</a>
-    <a href="#videos">Filmy</a>
-</nav>
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="L’Atelier du Cacao — back to top">
+        <span class="crest" aria-hidden="true">A</span>
+        <span class="wordmark">L’Atelier <em>du</em> Cacao</span>
+      </a>
 
-<section id="about" class="card">
-    <h2>Co to jest fermentacja?</h2>
-    <p>
-        Fermentacja to proces metaboliczny, w którym mikroorganizmy przekształcają
-        substancje organiczne (np. cukry) w energię bez udziału tlenu.
-    </p>
-</section>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#manifesto">Manifesto</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#editions">Editions</a>
+        <a href="#lifecycle">30-Day Cycle</a>
+      </nav>
 
-<section id="types" class="card">
-    <h2>Rodzaje fermentacji</h2>
-    <div class="grid">
-        <div class="box">🍺 Alkoholowa</div>
-        <div class="box">🥬 Mlekowa</div>
-        <div class="box">🍞 Drożdżowa</div>
+      <button class="dossier-btn magnetic" id="dossierOpen" aria-controls="dossier" aria-expanded="false">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="dossier-label">Booth Dossier</span>
+        <span class="dossier-arrow" aria-hidden="true">↗</span>
+      </button>
     </div>
-</section>
+  </header>
 
-<section id="videos" class="card">
-    <h2>Filmy edukacyjne</h2>
+  <main id="top">
 
-    <div class="video">
-        <iframe src="https://www.youtube.com/embed/XEii28hDwGI"
-        frameborder="0" allowfullscreen></iframe>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <span class="kicker reveal">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          Swiss Single-Origin • Zero-Waste Innovation
+        </span>
+        <h1 id="heroTitle" class="hero-title reveal">
+          <span class="line">Taste it today.</span>
+          <span class="line italic">Grow something tomorrow.</span>
+        </h1>
+        <p class="hero-summary reveal">
+          A 70% single-origin Swiss dark chocolate bar, protected by rigid FSC-certified recycled kraft —
+          with a flavor-matched, soil-dissolvable seed sachet waiting behind a circular window.
+          One gift, two lives: the bar you savor, and the herb you grow.
+        </p>
+        <div class="hero-actions reveal">
+          <a href="#architecture" class="btn-primary magnetic">
+            <span>Explore the Packaging</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="#lifecycle" class="text-link">Experience the Seed Cycle</a>
+        </div>
+        <dl class="metrics reveal">
+          <div class="metric">
+            <dt class="metric-value">70%</dt>
+            <dd class="metric-label">Swiss Cacao</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric-value">100%</dt>
+            <dd class="metric-label">Plastic-Free</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric-value">2-in-1</dt>
+            <dd class="metric-label">Bar + Living Seeds</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="pedestal" id="pedestal">
+          <div class="botanical-ring" aria-hidden="true">
+            <span class="ring-leaf l1">🌿</span>
+            <span class="ring-leaf l2">✦</span>
+            <span class="ring-leaf l3">🌱</span>
+            <span class="ring-leaf l4">✦</span>
+          </div>
+          <div class="pedestal-shadow" aria-hidden="true"></div>
+
+          <div class="tilt-card" id="tiltCard">
+            <img class="mockup-img" src="mockup.jpg" alt="L’Atelier du Cacao kraft packaging mockup"
+                 onload="this.closest('.tilt-card').classList.add('has-mockup')"
+                 onerror="this.remove()">
+
+            <!-- Pure-CSS 3D kraft box fallback -->
+            <div class="box3d" role="img" aria-label="Kraft cardboard chocolate box with circular seed window, Menthe Crémeuse edition">
+              <div class="box-face box-front">
+                <div class="box-grain" aria-hidden="true"></div>
+                <div class="box-top-row">
+                  <span class="box-crest">A</span>
+                  <span class="box-fsc">FSC® RECYCLED</span>
+                </div>
+                <div class="box-brand">
+                  <span class="box-title">L’Atelier<br><em>du</em> Cacao</span>
+                  <span class="box-slogan">Taste it today. Grow something tomorrow.</span>
+                </div>
+
+                <div class="die-cut">
+                  <div class="pouch">
+                    <span class="pouch-label">PLANTABLE SEED<br>SACHET INSIDE</span>
+                    <span class="seed s1"></span><span class="seed s2"></span><span class="seed s3"></span>
+                    <span class="seed s4"></span><span class="seed s5"></span><span class="seed s6"></span>
+                    <span class="seed s7"></span><span class="seed s8"></span><span class="seed s9"></span>
+                  </div>
+                  <span class="die-cut-sheen" aria-hidden="true"></span>
+                </div>
+
+                <div class="box-edition">
+                  <span class="edition-rule"></span>
+                  <span class="edition-name">MENTHE CRÉMEUSE</span>
+                  <span class="edition-sub">70% Dark · Mentha × piperita</span>
+                </div>
+                <div class="foil-edge" aria-hidden="true"><span>NET WT. 100 g · SWISS MADE</span></div>
+              </div>
+              <div class="box-face box-side" aria-hidden="true"><span>L’ATELIER DU CACAO · 70%</span></div>
+              <div class="box-face box-top" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <span class="pedestal-tag">Hover to inspect · 3D</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-label="Brand pillars">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>70% Single-Origin Swiss Couverture</span><i>✦</i>
+          <span>FSC-Certified Recycled Kraft</span><i>✦</i>
+          <span>Soil-Dissolvable Glassine Sachet</span><i>✦</i>
+          <span>100% Plastic-Free</span><i>✦</i>
+          <span>Flavor-Matched Botanicals</span><i>✦</i>
+          <span>Taste it today. Grow something tomorrow.</span><i>✦</i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>70% Single-Origin Swiss Couverture</span><i>✦</i>
+          <span>FSC-Certified Recycled Kraft</span><i>✦</i>
+          <span>Soil-Dissolvable Glassine Sachet</span><i>✦</i>
+          <span>100% Plastic-Free</span><i>✦</i>
+          <span>Flavor-Matched Botanicals</span><i>✦</i>
+          <span>Taste it today. Grow something tomorrow.</span><i>✦</i>
+        </div>
+      </div>
     </div>
 
-    <div class="video">
-        <iframe src="https://www.youtube.com/embed/Xi1sy5tpDBM"
-        frameborder="0" allowfullscreen></iframe>
+    <!-- Manifesto -->
+    <section class="manifesto section" id="manifesto" aria-labelledby="manifestoTitle">
+      <span class="section-eyebrow reveal">The Manifesto</span>
+      <h2 id="manifestoTitle" class="manifesto-statement reveal">
+        Seed paper is a beautiful idea that <em>dissolves at the first sign of humidity.</em>
+        We chose rigidity over romance: a recycled kraft shell that keeps the chocolate pristine
+        and the seeds dormant — <span class="accent">until you decide it’s time to plant.</span>
+      </h2>
+      <div class="manifesto-compare reveal">
+        <div class="compare-card compare-old">
+          <span class="compare-tag">Typical seed-paper wrapper</span>
+          <ul>
+            <li>Absorbs moisture, warps and rots in transit</li>
+            <li>Seeds can germinate prematurely on the shelf</li>
+            <li>Fragile — offers little protection to the bar</li>
+          </ul>
+        </div>
+        <div class="compare-divider" aria-hidden="true">vs</div>
+        <div class="compare-card compare-new">
+          <span class="compare-tag">L’Atelier du Cacao</span>
+          <ul>
+            <li>Rigid FSC recycled kraft resists humidity and crushing</li>
+            <li>Seeds sealed in a breathable glassine sachet</li>
+            <li>Sachet dissolves in soil — nothing left behind</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="architecture section" id="architecture" aria-labelledby="archTitle">
+      <header class="section-head reveal">
+        <span class="section-eyebrow">Packaging Architecture</span>
+        <h2 id="archTitle" class="section-title">Three layers, <em>engineered</em> to work as one.</h2>
+        <p class="section-lede">Select a layer to inspect how each component protects, preserves and performs.</p>
+      </header>
+
+      <div class="arch-grid reveal">
+        <div class="arch-tabs" role="tablist" aria-label="Packaging layers">
+          <button class="arch-tab is-active" role="tab" aria-selected="true" aria-controls="archCard" data-layer="0">
+            <span class="tab-num">01</span>
+            <span class="tab-text">
+              <strong>Recycled Kraft Outer Sleeve</strong>
+              <small>Structure &amp; protection</small>
+            </span>
+            <span class="tab-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="arch-tab" role="tab" aria-selected="false" aria-controls="archCard" data-layer="1">
+            <span class="tab-num">02</span>
+            <span class="tab-text">
+              <strong>Flavor-Matched Seed Sachet</strong>
+              <small>The living layer</small>
+            </span>
+            <span class="tab-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="arch-tab" role="tab" aria-selected="false" aria-controls="archCard" data-layer="2">
+            <span class="tab-num">03</span>
+            <span class="tab-text">
+              <strong>70% Swiss Dark Couverture</strong>
+              <small>The heart of it all</small>
+            </span>
+            <span class="tab-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <article class="arch-card" id="archCard" role="tabpanel" aria-live="polite">
+          <div class="arch-card-inner fade-swap">
+            <div class="arch-icon" id="archIcon">📦</div>
+            <span class="layer-badge" id="archBadge">Layer 01 · Outer Shell</span>
+            <h3 class="arch-title" id="archTitleText">Recycled Kraft Outer Sleeve</h3>
+            <p class="arch-desc" id="archDesc">
+              A rigid, 400gsm FSC-certified recycled kraft board forms the protective shell. Unlike seed paper, it holds its shape in humid shops and pockets, while a precision circular die-cut window reveals the sachet inside — turning the packaging into a display case.
+            </p>
+            <ul class="spec-pills" id="archPills">
+              <li>FSC® Recycled</li>
+              <li>400gsm Rigid Board</li>
+              <li>Circular Die-Cut</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Editions -->
+    <section class="editions section" id="editions" aria-labelledby="edTitle">
+      <header class="section-head reveal">
+        <span class="section-eyebrow">Botanical Editions</span>
+        <h2 id="edTitle" class="section-title">Every flavor <em>plants</em> its own echo.</h2>
+        <p class="section-lede">Each bar is paired with seeds of the very botanical you taste.</p>
+      </header>
+
+      <div class="edition-pills reveal" role="tablist" aria-label="Chocolate editions">
+        <button class="edition-pill is-active" role="tab" aria-selected="true" data-edition="0">🌿 Menthe Crémeuse</button>
+        <button class="edition-pill" role="tab" aria-selected="false" data-edition="1">🍓 Fraise des Bois</button>
+        <button class="edition-pill" role="tab" aria-selected="false" data-edition="2">🌼 Orange &amp; Fleur d’Oranger</button>
+      </div>
+
+      <article class="edition-card reveal" id="editionCard" aria-live="polite">
+        <div class="edition-info fade-swap">
+          <span class="edition-badge" id="edBadge">Edition N° 01 · Herbal</span>
+          <h3 class="edition-title" id="edTitle2">Menthe Crémeuse</h3>
+          <p class="edition-desc" id="edDesc">
+            Cool peppermint folded into velvety 70% couverture. A clean, bright finish that lifts the cacao’s
+            deep roasted notes — the most refreshing bar in the atelier.
+          </p>
+          <div class="edition-specs">
+            <div class="spec-box">
+              <span class="spec-label">Cacao Origin</span>
+              <span class="spec-value" id="edOrigin">Ecuador · Arriba Nacional</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">Seed Sachet</span>
+              <span class="spec-value" id="edSeed">Peppermint</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">Sprout Window</span>
+              <span class="spec-value" id="edSprout">10–15 days</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="edition-visual">
+          <div class="orb" id="edOrb">
+            <span class="orb-ring" aria-hidden="true"></span>
+            <span class="orb-emoji" id="edEmoji" aria-hidden="true">🌿</span>
+            <span class="orb-latin" id="edLatin">Mentha × piperita</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Lifecycle -->
+    <section class="lifecycle section" id="lifecycle" aria-labelledby="lcTitle">
+      <header class="section-head reveal">
+        <span class="section-eyebrow">The 30-Day Cycle</span>
+        <h2 id="lcTitle" class="section-title">From last bite to <em>first leaf.</em></h2>
+        <p class="section-lede">Drag the slider or tap a day to follow the seed’s journey.</p>
+      </header>
+
+      <div class="lifecycle-card reveal">
+        <div class="stage-display">
+          <div class="stage-badge" id="stageBadge" aria-hidden="true">
+            <span id="stageIcon">🍫</span>
+          </div>
+          <div class="stage-text fade-swap" id="stageText" aria-live="polite">
+            <span class="stage-day" id="stageDay">Day 0</span>
+            <h3 class="stage-title" id="stageTitle">Unbox &amp; Savor</h3>
+            <p class="stage-desc" id="stageDesc">
+              Slide open the kraft sleeve and enjoy your 70% Swiss dark chocolate. Keep the glassine seed sachet
+              — it’s the beginning of your second gift.
+            </p>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <input type="range" id="lifecycleRange" min="0" max="3" step="1" value="0" aria-label="Lifecycle stage">
+          <div class="day-buttons" role="group" aria-label="Choose a day">
+            <button class="day-btn is-active" data-step="0">Day 0</button>
+            <button class="day-btn" data-step="1">Day 1</button>
+            <button class="day-btn" data-step="2">Day 10</button>
+            <button class="day-btn" data-step="3">Day 30</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span class="crest crest-lg" aria-hidden="true">A</span>
+    <p class="footer-wordmark">L’Atelier <em>du</em> Cacao</p>
+    <p class="footer-sub">Trade-Stand Presentation · Entrepreneurship Exhibition 2026</p>
+    <p class="footer-slogan">Taste it today. Grow something tomorrow.</p>
+  </footer>
+
+  <!-- Dossier Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="dossier" aria-labelledby="dossierTitle" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <div>
+        <span class="section-eyebrow">Project Dossier</span>
+        <h2 id="dossierTitle" class="drawer-title">Booth Brief</h2>
+      </div>
+      <button class="drawer-close" id="dossierClose" aria-label="Close dossier">✕</button>
     </div>
-</section>
 
-<footer>
-    <p>© 2026 Fermentacja Project</p>
-</footer>
+    <div class="drawer-body">
+      <div class="dossier-card">
+        <span class="dossier-num">01</span>
+        <h3>Brand Identity</h3>
+        <p>L’Atelier du Cacao is a Swiss craft-chocolate concept merging artisanal luxury with circular design — a botanical, editorial aesthetic rooted in kraft, sage and gold.</p>
+      </div>
+      <div class="dossier-card">
+        <span class="dossier-num">02</span>
+        <h3>Core USP</h3>
+        <p>70% single-origin Swiss dark chocolate in rigid FSC-certified recycled kraft, with a circular die-cut window revealing a flavor-matched, soil-dissolvable glassine seed sachet — solving the humidity and rot problem of seed-paper wrappers.</p>
+      </div>
+      <div class="dossier-card">
+        <span class="dossier-num">03</span>
+        <h3>Target Positioning</h3>
+        <p>Premium gifting for eco-conscious consumers aged 22–45, concept stores, botanical boutiques and corporate gifting — where sustainability must feel luxurious, not compromised.</p>
+      </div>
+      <div class="dossier-slogan">
+        <span class="crest" aria-hidden="true">A</span>
+        <p>“Taste it today.<br><em>Grow something tomorrow.</em>”</p>
+      </div>
+    </div>
+  </aside>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
