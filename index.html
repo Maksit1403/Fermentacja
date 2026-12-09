@@ -14,6 +14,57 @@
 </head>
 <body>
 
+  <!-- Bespoke Chocolate Snap & Botanical Seed Reveal Intro -->
+  <div id="cacaoIntro" class="cacao-intro" aria-hidden="true">
+    <canvas id="seedCanvas"></canvas>
+
+    <div class="bar-stage" id="barStage">
+      <!-- Left Tempered 70% Couverture Half -->
+      <svg class="bar-half bar-left" viewBox="0 0 180 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cacaoGradL" x1="0" y1="0" x2="180" y2="260" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3B2318"/>
+            <stop offset="55%" stop-color="#28160E"/>
+            <stop offset="100%" stop-color="#1A0D08"/>
+          </linearGradient>
+          <linearGradient id="bevelLight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="rgba(255,235,215,0.16)"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0.35)"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 8 H162 L154 48 L168 92 L151 138 L165 186 L153 228 L161 252 H12 C7.5 252 4 248.5 4 244 V16 C4 11.5 7.5 8 12 8 Z" fill="url(#cacaoGradL)"/>
+        <rect x="20" y="24" width="54" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="86" y="24" width="52" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="20" y="99" width="54" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="86" y="99" width="52" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="20" y="174" width="54" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="86" y="174" width="52" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <path d="M162 8 L154 48 L168 92 L151 138 L165 186 L153 228 L161 252" stroke="#5C3A28" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Right Tempered 70% Couverture Half -->
+      <svg class="bar-half bar-right" viewBox="0 0 180 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cacaoGradR" x1="0" y1="0" x2="180" y2="260" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#331D14"/>
+            <stop offset="60%" stop-color="#22120B"/>
+            <stop offset="100%" stop-color="#140905"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 8 H168 C172.5 8 176 11.5 176 16 V244 C176 248.5 172.5 252 168 252 H21 L13 228 L25 186 L11 138 L28 92 L14 48 L22 8 Z" fill="url(#cacaoGradR)"/>
+        <rect x="40" y="24" width="52" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="104" y="24" width="54" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="40" y="99" width="52" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="104" y="99" width="54" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="40" y="174" width="52" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <rect x="104" y="174" width="54" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
+        <path d="M22 8 L14 48 L28 92 L11 138 L25 186 L13 228 L21 252" stroke="#4D2F20" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <div class="intro-caption">L’ATELIER DU CACAO — SUISSE</div>
+    </div>
+  </div>
+
   <!-- Ambient overlays -->
   <div id="cursorGlow" aria-hidden="true"></div>
   <div id="scrollProgress" aria-hidden="true"></div>
