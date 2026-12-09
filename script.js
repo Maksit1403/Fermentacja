@@ -4,6 +4,15 @@
 (() => {
   'use strict';
 
+  /* Always start at the top of the page on load/refresh */
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.scrollTo(0, 0);
+
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -87,6 +96,7 @@
 
     // 2. Cocoa curtains part smoothly & golden seeds spill across the hero
     setTimeout(() => {
+      window.scrollTo(0, 0);
       intro.classList.add('is-open');
       document.body.style.overflow = '';
       animating = true;
