@@ -6,14 +6,24 @@
   <title>L’Atelier du Cacao — Taste it today. Grow something tomorrow.</title>
   <meta name="description" content="L’Atelier du Cacao: 70% single-origin Swiss dark chocolate in FSC-certified recycled kraft packaging with a flavor-matched, plantable seed sachet inside.">
   <meta name="theme-color" content="#F5F0E6">
+
+  <!-- Force instant top-of-page position BEFORE browser paints or restores scroll -->
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+    window.scrollTo(0, 0);
+  </script>
+
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2344593A'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' text-anchor='middle' fill='%23F5F0E6'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 
-  <!-- Critical self-contained intro styles -->
   <style>
+    /* Override smooth scroll during initial load so browser never glides downward */
+    html { scroll-behavior: auto !important; }
+
     .cacao-intro {
       position: fixed;
       inset: 0;
@@ -24,16 +34,14 @@
       pointer-events: all;
       overflow: hidden;
     }
-    .cacao-intro.is-done {
-      pointer-events: none;
-    }
+    .cacao-intro.is-done { pointer-events: none; }
     .intro-curtain {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 50.5%;
       background: radial-gradient(circle at 50% 45%, #2E1E15 0%, #1C110B 100%);
-      transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+      transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
       will-change: transform;
       z-index: 1;
     }
@@ -47,12 +55,8 @@
       border-left: 1px solid rgba(182, 143, 76, 0.35);
       box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
     }
-    .cacao-intro.is-open .intro-curtain-left {
-      transform: translateX(-102%);
-    }
-    .cacao-intro.is-open .intro-curtain-right {
-      transform: translateX(102%);
-    }
+    .cacao-intro.is-open .intro-curtain-left { transform: translateX(-102%); }
+    .cacao-intro.is-open .intro-curtain-right { transform: translateX(102%); }
     #seedCanvas {
       position: absolute;
       inset: 0;
@@ -66,7 +70,7 @@
       z-index: 2;
       text-align: center;
       color: #F5F0E6;
-      transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .cacao-intro.is-open .intro-emblem {
       opacity: 0;
@@ -116,14 +120,10 @@
       background: linear-gradient(180deg, transparent, #B68F4C, transparent);
       transform: translate(-50%, -50%);
       z-index: 2;
-      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
-    .cacao-intro.is-cracking .intro-seam {
-      height: 100vh;
-    }
-    .cacao-intro.is-open .intro-seam {
-      opacity: 0;
-    }
+    .cacao-intro.is-cracking .intro-seam { height: 100vh; }
+    .cacao-intro.is-open .intro-seam { opacity: 0; }
   </style>
 </head>
 <body>
@@ -170,7 +170,7 @@
 
   <main id="top">
 
-    <!-- Hero (immediately rendered behind curtains so there is zero blank pause) -->
+    <!-- Hero -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
         <span class="kicker">
@@ -221,10 +221,11 @@
 
           <div class="tilt-card" id="tiltCard">
             <img class="mockup-img" src="mockup.jpg" alt="L’Atelier du Cacao kraft packaging mockup"
+                 decoding="async"
                  onload="this.closest('.tilt-card').classList.add('has-mockup')"
                  onerror="this.remove()">
 
-            <!-- Pure-CSS 3D kraft box fallback -->
+            <!-- Pure-CSS 3D kraft box (shows immediately while mockup.jpg loads) -->
             <div class="box3d" role="img" aria-label="Kraft cardboard chocolate box with circular seed window, Menthe Crémeuse edition">
               <div class="box-face box-front">
                 <div class="box-grain" aria-hidden="true"></div>
@@ -496,6 +497,6 @@
     </div>
   </aside>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
