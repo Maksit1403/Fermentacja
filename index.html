@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 
-  <!-- Critical self-contained intro styles (immune to CSS caching) -->
+  <!-- Critical self-contained intro styles -->
   <style>
     .cacao-intro {
       position: fixed;
@@ -33,7 +33,7 @@
       bottom: 0;
       width: 50.5%;
       background: radial-gradient(circle at 50% 45%, #2E1E15 0%, #1C110B 100%);
-      transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+      transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
       will-change: transform;
       z-index: 1;
     }
@@ -66,11 +66,11 @@
       z-index: 2;
       text-align: center;
       color: #F5F0E6;
-      transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .cacao-intro.is-open .intro-emblem {
       opacity: 0;
-      transform: scale(0.94);
+      transform: scale(0.95);
     }
     .intro-crest {
       width: 52px;
@@ -116,7 +116,7 @@
       background: linear-gradient(180deg, transparent, #B68F4C, transparent);
       transform: translate(-50%, -50%);
       z-index: 2;
-      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
     .cacao-intro.is-cracking .intro-seam {
       height: 100vh;
@@ -170,30 +170,30 @@
 
   <main id="top">
 
-    <!-- Hero -->
+    <!-- Hero (immediately rendered behind curtains so there is zero blank pause) -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <span class="kicker reveal">
+        <span class="kicker">
           <span class="kicker-dot" aria-hidden="true"></span>
           Swiss Single-Origin • Zero-Waste Innovation
         </span>
-        <h1 id="heroTitle" class="hero-title reveal">
+        <h1 id="heroTitle" class="hero-title">
           <span class="line">Taste it today.</span>
           <span class="line italic">Grow something tomorrow.</span>
         </h1>
-        <p class="hero-summary reveal">
+        <p class="hero-summary">
           A 70% single-origin Swiss dark chocolate bar, protected by rigid FSC-certified recycled kraft —
           with a flavor-matched, soil-dissolvable seed sachet waiting behind a circular window.
           One gift, two lives: the bar you savor, and the herb you grow.
         </p>
-        <div class="hero-actions reveal">
+        <div class="hero-actions">
           <a href="#architecture" class="btn-primary magnetic">
             <span>Explore the Packaging</span>
             <span class="btn-arrow" aria-hidden="true">↓</span>
           </a>
           <a href="#lifecycle" class="text-link">Experience the Seed Cycle</a>
         </div>
-        <dl class="metrics reveal">
+        <dl class="metrics">
           <div class="metric">
             <dt class="metric-value">70%</dt>
             <dd class="metric-label">Swiss Cacao</dd>
@@ -209,7 +209,7 @@
         </dl>
       </div>
 
-      <div class="hero-visual reveal">
+      <div class="hero-visual">
         <div class="pedestal" id="pedestal">
           <div class="botanical-ring" aria-hidden="true">
             <span class="ring-leaf l1">🌿</span>
@@ -496,6 +496,6 @@
     </div>
   </aside>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
