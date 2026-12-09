@@ -17,12 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link id="mainStylesheet" rel="stylesheet" href="style.css?v=8" onload="window.__cssLoaded = true; if (window.__startIntro) window.__startIntro();">
 
-<style>
+  <style>
     html { scroll-behavior: auto !important; }
 
-    /* Pin header & hero cleanly at top of viewport with zero hidden states */
     body {
       margin: 0;
       background: #F5F0E6;
@@ -151,8 +150,7 @@
     </div>
   </div>
 
-  <!-- Self-contained intro controller (runs immediately, never waits for 6.6MB mockup.jpg) -->
-<script>
+  <script>
     (function () {
       var intro = document.getElementById('cacaoIntro');
       var canvas = document.getElementById('seedCanvas');
@@ -162,7 +160,6 @@
         return;
       }
 
-      // Pin scroll to top continuously until curtains open so browser can never restore an old scroll offset
       var pinTop = true;
       function keepAtTop() {
         if (!pinTop) return;
@@ -177,6 +174,7 @@
       var particles = [];
       var palette = ['#B68F4C', '#D4AF6A', '#44593A', '#E5C687', '#5E7851'];
       var animating = false;
+      var started = false;
 
       function spawnSeeds() {
         var cx = width / 2;
@@ -224,32 +222,39 @@
         requestAnimationFrame(renderParticles);
       }
 
-      function startSequence() {
-        setTimeout(function () {
-          intro.classList.add('is-cracking');
-        }, 180);
+      window.__startIntro = function () {
+        if (started) return;
+        started = true;
 
-        setTimeout(function () {
-          pinTop = false;
-          window.scrollTo(0, 0);
-          intro.classList.add('is-open');
-          animating = true;
-          spawnSeeds();
-          renderParticles();
-        }, 520);
+        // Wait 2 paint frames AFTER style.css finishes loading so the hero is guaranteed on screen
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              intro.classList.add('is-cracking');
+            }, 150);
 
-        setTimeout(function () {
-          animating = false;
-          intro.remove();
-        }, 1650);
+            setTimeout(function () {
+              pinTop = false;
+              window.scrollTo(0, 0);
+              intro.classList.add('is-open');
+              animating = true;
+              spawnSeeds();
+              renderParticles();
+            }, 480);
+
+            setTimeout(function () {
+              animating = false;
+              intro.remove();
+            }, 1600);
+          });
+        });
+      };
+
+      var sheet = document.getElementById('mainStylesheet');
+      if (window.__cssLoaded || (sheet && sheet.sheet)) {
+        window.__startIntro();
       }
-
-      // Wait for DOM + stylesheet (NOT 6.6MB mockup.jpg) before opening curtains
-      if (document.readyState === 'interactive' || document.readyState === 'complete') {
-        startSequence();
-      } else {
-        document.addEventListener('DOMContentLoaded', startSequence, { once: true });
-      }
+      setTimeout(window.__startIntro, 2500);
     })();
   </script>
 
@@ -609,6 +614,6 @@
     </div>
   </aside>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
