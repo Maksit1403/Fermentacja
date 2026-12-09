@@ -9,6 +9,111 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Bespoke Chocolate Snap & Seed Reveal Intro ---------- */
+  const intro = $('#cacaoIntro');
+  const barStage = $('#barStage');
+  const seedCanvas = $('#seedCanvas');
+
+  if (intro && barStage && seedCanvas && !reduceMotion) {
+    document.body.classList.add('intro-active');
+    const ctx = seedCanvas.getContext('2d');
+    let width = (seedCanvas.width = window.innerWidth);
+    let height = (seedCanvas.height = window.innerHeight);
+
+    const onIntroResize = () => {
+      width = seedCanvas.width = window.innerWidth;
+      height = seedCanvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', onIntroResize);
+
+    const particles = [];
+    // Brand-matched botanical seed & couverture palette (gold achenes, sage hulls, dark nibs)
+    const palette = ['#B68F4C', '#C89D54', '#44593A', '#231710', '#D9B97A'];
+
+    const spawnSeeds = () => {
+      const cx = width / 2;
+      const cy = height / 2;
+
+      for (let i = 0; i < 48; i++) {
+        const isCrumb = i > 33;
+        const angle = (Math.random() - 0.5) * Math.PI * 1.1 - Math.PI / 2;
+        const speed = isCrumb ? 2 + Math.random() * 5 : 3 + Math.random() * 6.5;
+
+        particles.push({
+          x: cx + (Math.random() - 0.5) * 14,
+          y: cy + (Math.random() - 0.5) * 130,
+          vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1) * 0.85,
+          vy: Math.sin(angle) * speed - 1.5,
+          gravity: 0.24 + Math.random() * 0.1,
+          drag: 0.985,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18,
+          size: isCrumb ? 2 + Math.random() * 2.5 : 4.2 + Math.random() * 2.8,
+          color: isCrumb ? '#231710' : palette[Math.floor(Math.random() * palette.length)],
+          isSeed: !isCrumb,
+          alpha: 1
+        });
+      }
+    };
+
+    let animating = false;
+    const renderParticles = () => {
+      if (!animating) return;
+      ctx.clearRect(0, 0, width, height);
+
+      particles.forEach((p) => {
+        p.vx *= p.drag;
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+
+        if (p.isSeed) {
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.75, -p.size * 0.2, p.size * 0.65, p.size * 0.8, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.65, p.size * 0.8, -p.size * 0.75, -p.size * 0.2, 0, -p.size);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.8);
+        }
+
+        ctx.restore();
+      });
+
+      requestAnimationFrame(renderParticles);
+    };
+
+    setTimeout(() => barStage.classList.add('is-tensing'), 320);
+
+    setTimeout(() => {
+      barStage.classList.remove('is-tensing');
+      barStage.classList.add('is-snapped');
+      animating = true;
+      spawnSeeds();
+      renderParticles();
+    }, 540);
+
+    setTimeout(() => {
+      intro.classList.add('is-done');
+      document.body.classList.remove('intro-active');
+    }, 1600);
+
+    setTimeout(() => {
+      animating = false;
+      window.removeEventListener('resize', onIntroResize);
+      intro.remove();
+    }, 2500);
+  } else if (intro) {
+    intro.remove();
+  }
+
   /* ---------- Cursor glow ---------- */
   const glow = $('#cursorGlow');
   if (glow && finePointer && !reduceMotion) {
@@ -109,7 +214,7 @@
 
   /* ---------- Dossier button roll-out ---------- */
   const dossierBtn = $('#dossierOpen');
-  if (dossierBtn) setTimeout(() => dossierBtn.classList.add('is-rolled'), 650);
+  if (dossierBtn) setTimeout(() => dossierBtn.classList.add('is-rolled'), 1800);
 
   /* ---------- 3D tilt pedestal ---------- */
   const pedestal = $('#pedestal');
@@ -289,7 +394,6 @@
       edEls.sprout.textContent = d.sprout;
     });
 
-    // Rotate / morph the orb, swap art at the midpoint
     edOrb.classList.remove('is-morphing');
     void edOrb.offsetWidth;
     edOrb.classList.add('is-morphing');
