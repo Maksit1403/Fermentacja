@@ -92,9 +92,9 @@
     };
 
     // 1. Hairline gold fracture cracks down the center
-    setTimeout(() => intro.classList.add('is-cracking'), 280);
+    setTimeout(() => intro.classList.add('is-cracking'), 180);
 
-    // 2. Cocoa curtains part smoothly & golden seeds spill across the hero
+    // 2. Cocoa curtains part smoothly directly onto the already-rendered hero
     setTimeout(() => {
       window.scrollTo(0, 0);
       intro.classList.add('is-open');
@@ -102,15 +102,15 @@
       animating = true;
       spawnSeeds();
       renderParticles();
-    }, 760);
+    }, 520);
 
-    // 3. Clean up overlay after curtain completes
+    // 3. Clean up overlay after curtain finishes sliding
     setTimeout(() => {
       intro.classList.add('is-done');
       animating = false;
       window.removeEventListener('resize', onIntroResize);
       intro.remove();
-    }, 2000);
+    }, 1650);
   } else if (intro) {
     intro.remove();
   }
@@ -215,7 +215,7 @@
 
   /* ---------- Dossier button roll-out ---------- */
   const dossierBtn = $('#dossierOpen');
-  if (dossierBtn) setTimeout(() => dossierBtn.classList.add('is-rolled'), 1500);
+  if (dossierBtn) setTimeout(() => dossierBtn.classList.add('is-rolled'), 1200);
 
   /* ---------- 3D tilt pedestal ---------- */
   const pedestal = $('#pedestal');
