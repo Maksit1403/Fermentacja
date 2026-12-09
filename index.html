@@ -10,58 +10,134 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
+
+  <!-- Critical self-contained intro styles (immune to CSS caching) -->
+  <style>
+    .cacao-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: all;
+      overflow: hidden;
+    }
+    .cacao-intro.is-done {
+      pointer-events: none;
+    }
+    .intro-curtain {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: radial-gradient(circle at 50% 45%, #2E1E15 0%, #1C110B 100%);
+      transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+      z-index: 1;
+    }
+    .intro-curtain-left {
+      left: 0;
+      border-right: 1px solid rgba(182, 143, 76, 0.35);
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.45);
+    }
+    .intro-curtain-right {
+      right: 0;
+      border-left: 1px solid rgba(182, 143, 76, 0.35);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
+    }
+    .cacao-intro.is-open .intro-curtain-left {
+      transform: translateX(-102%);
+    }
+    .cacao-intro.is-open .intro-curtain-right {
+      transform: translateX(102%);
+    }
+    #seedCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .intro-emblem {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #F5F0E6;
+      transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cacao-intro.is-open .intro-emblem {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    .intro-crest {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #F5F0E6;
+      background: #44593A;
+      border: 1.5px solid #B68F4C;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .intro-wordmark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+    .intro-wordmark em {
+      color: #B68F4C;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .intro-sub {
+      margin: 8px 0 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 230, 0.65);
+    }
+    .intro-seam {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1px;
+      height: 0;
+      background: linear-gradient(180deg, transparent, #B68F4C, transparent);
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    .cacao-intro.is-cracking .intro-seam {
+      height: 100vh;
+    }
+    .cacao-intro.is-open .intro-seam {
+      opacity: 0;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Bespoke Chocolate Snap & Botanical Seed Reveal Intro -->
+  <!-- Bespoke Cocoa Curtain & Golden Seed Spill Intro -->
   <div id="cacaoIntro" class="cacao-intro" aria-hidden="true">
+    <div class="intro-curtain intro-curtain-left"></div>
+    <div class="intro-curtain intro-curtain-right"></div>
+    <div class="intro-seam"></div>
     <canvas id="seedCanvas"></canvas>
-
-    <div class="bar-stage" id="barStage">
-      <!-- Left Tempered 70% Couverture Half -->
-      <svg class="bar-half bar-left" viewBox="0 0 180 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="cacaoGradL" x1="0" y1="0" x2="180" y2="260" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#3B2318"/>
-            <stop offset="55%" stop-color="#28160E"/>
-            <stop offset="100%" stop-color="#1A0D08"/>
-          </linearGradient>
-          <linearGradient id="bevelLight" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="rgba(255,235,215,0.16)"/>
-            <stop offset="100%" stop-color="rgba(0,0,0,0.35)"/>
-          </linearGradient>
-        </defs>
-        <path d="M12 8 H162 L154 48 L168 92 L151 138 L165 186 L153 228 L161 252 H12 C7.5 252 4 248.5 4 244 V16 C4 11.5 7.5 8 12 8 Z" fill="url(#cacaoGradL)"/>
-        <rect x="20" y="24" width="54" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="86" y="24" width="52" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="20" y="99" width="54" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="86" y="99" width="52" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="20" y="174" width="54" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="86" y="174" width="52" height="62" rx="3" fill="#2D1910" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <path d="M162 8 L154 48 L168 92 L151 138 L165 186 L153 228 L161 252" stroke="#5C3A28" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-
-      <!-- Right Tempered 70% Couverture Half -->
-      <svg class="bar-half bar-right" viewBox="0 0 180 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="cacaoGradR" x1="0" y1="0" x2="180" y2="260" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#331D14"/>
-            <stop offset="60%" stop-color="#22120B"/>
-            <stop offset="100%" stop-color="#140905"/>
-          </linearGradient>
-        </defs>
-        <path d="M22 8 H168 C172.5 8 176 11.5 176 16 V244 C176 248.5 172.5 252 168 252 H21 L13 228 L25 186 L11 138 L28 92 L14 48 L22 8 Z" fill="url(#cacaoGradR)"/>
-        <rect x="40" y="24" width="52" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="104" y="24" width="54" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="40" y="99" width="52" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="104" y="99" width="54" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="40" y="174" width="52" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <rect x="104" y="174" width="54" height="62" rx="3" fill="#28160E" stroke="url(#bevelLight)" stroke-width="1.5"/>
-        <path d="M22 8 L14 48 L28 92 L11 138 L25 186 L13 228 L21 252" stroke="#4D2F20" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-
-      <div class="intro-caption">L’ATELIER DU CACAO — SUISSE</div>
+    <div class="intro-emblem">
+      <div class="intro-crest">A</div>
+      <p class="intro-wordmark">L’Atelier <em>du</em> Cacao</p>
+      <p class="intro-sub">Genève · 70% Single-Origin</p>
     </div>
   </div>
 
@@ -420,6 +496,6 @@
     </div>
   </aside>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
