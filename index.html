@@ -152,9 +152,8 @@
   </div>
 
   <!-- Self-contained intro controller (runs immediately, never waits for 6.6MB mockup.jpg) -->
-  <script>
+<script>
     (function () {
-      window.scrollTo(0, 0);
       var intro = document.getElementById('cacaoIntro');
       var canvas = document.getElementById('seedCanvas');
       if (!intro || !canvas) return;
@@ -162,6 +161,15 @@
         intro.remove();
         return;
       }
+
+      // Pin scroll to top continuously until curtains open so browser can never restore an old scroll offset
+      var pinTop = true;
+      function keepAtTop() {
+        if (!pinTop) return;
+        if (window.scrollY !== 0) window.scrollTo(0, 0);
+        requestAnimationFrame(keepAtTop);
+      }
+      requestAnimationFrame(keepAtTop);
 
       var ctx = canvas.getContext('2d');
       var width = (canvas.width = window.innerWidth);
@@ -216,23 +224,32 @@
         requestAnimationFrame(renderParticles);
       }
 
-      setTimeout(function () {
-        window.scrollTo(0, 0);
-        intro.classList.add('is-cracking');
-      }, 200);
+      function startSequence() {
+        setTimeout(function () {
+          intro.classList.add('is-cracking');
+        }, 180);
 
-      setTimeout(function () {
-        window.scrollTo(0, 0);
-        intro.classList.add('is-open');
-        animating = true;
-        spawnSeeds();
-        renderParticles();
-      }, 550);
+        setTimeout(function () {
+          pinTop = false;
+          window.scrollTo(0, 0);
+          intro.classList.add('is-open');
+          animating = true;
+          spawnSeeds();
+          renderParticles();
+        }, 520);
 
-      setTimeout(function () {
-        animating = false;
-        intro.remove();
-      }, 1700);
+        setTimeout(function () {
+          animating = false;
+          intro.remove();
+        }, 1650);
+      }
+
+      // Wait for DOM + stylesheet (NOT 6.6MB mockup.jpg) before opening curtains
+      if (document.readyState === 'interactive' || document.readyState === 'complete') {
+        startSequence();
+      } else {
+        document.addEventListener('DOMContentLoaded', startSequence, { once: true });
+      }
     })();
   </script>
 
