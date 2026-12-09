@@ -19,11 +19,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=7">
 
-  <style>
+<style>
     html { scroll-behavior: auto !important; }
 
-    /* Guarantee Hero & Header are 100% painted and visible immediately on frame 1 */
+    /* Pin header & hero cleanly at top of viewport with zero hidden states */
+    body {
+      margin: 0;
+      background: #F5F0E6;
+    }
     .site-header,
+    main#top,
     .hero,
     .hero * {
       opacity: 1 !important;
